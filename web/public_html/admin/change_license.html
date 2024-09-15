@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="../css/main.css" rel="stylesheet" />
+    <link
+      href="../css/fontawesome-free-6.6.0-web/css/all.min.css"
+      rel="stylesheet"
+    />
+    <title>MasterCryptoFarmBot</title>
+    <meta name="generator" content="MasterkinG CMS" />
+  </head>
+  <body class="flex min-h-screen bg-indigo-900">
+    <div class="w-full max-w-md m-auto bg-gray-900 rounded p-5">
+      <h1 class="text-2xl pb-5 text-center text-white">MasterCryptoFarmBot</h1>
+      <div class="breadcrumbs text-sm">
+        <ul>
+          <li>
+            <a href="./dashboard.py" class="text-teal-200"
+              ><span class="fa-solid fa-gauge mr-2"></span> Dashboard</a
+            >
+          </li>
+          <li><span class="fa-solid fa-key mr-2"></span> Change License</li>
+        </ul>
+      </div>
+      <div class="flex w-full flex-col">
+        <div class="divider divider-neutral">Server Info</div>
+      </div>
+      <ul class="mt-2 leading-loose">
+        <li>
+          <span class="text-white">
+            <i class="fa-solid fa-server mr-2"></i>
+            Server IP:</span
+          >
+          <span class="text-green-400">{{ server_ip }}</span>
+        </li>
+        <li>
+          <span class="text-white">
+            <i class="fa-solid fa-network-wired mr-2"></i>
+            License:</span
+          >
+          {% if license and "free" in license.lower() %}
+          <span class="text-orange-400">{{ license }}</span>
+          {% else %}
+          <span class="text-green-400">User License</span>
+          <p class="text-center">
+            <span class="text-xs text-green-400">{{ license }}</span>
+          </p>
+          {% endif %}
+        </li>
+        {% if credit is not none %}
+        <li>
+          <span class="text-white">
+            <i class="fa-solid fa-coins mr-2"></i>
+            Credit:</span
+          >
+          <span class="text-green-400">{{ credit }}$</span>
+        </li>
+        {% endif %}
+      </ul>
+
+      <div class="flex w-full flex-col">
+        <div class="divider divider-neutral">Get License Key</div>
+      </div>
+      <div class="text-center">
+        <p class="text-white text-center">
+          To get a license key, please visit our Telegram bot and follow the
+          instructions.
+        </p>
+        <a
+          href="https://t.me/MasterCryptoFarmBot_bot"
+          target="_blank"
+          class="btn btn-success mt-2"
+          >Get License Key</a
+        >
+      </div>
+      <div class="flex w-full flex-col">
+        <div class="divider divider-neutral">Change License</div>
+      </div>
+      {% if error %}
+      <div class="alert alert-error">{{ error }}</div>
+      {% endif %} {% if success %}
+      <div class="alert alert-success">{{ success }}</div>
+      {% endif %}
+
+      <form action="./change_license.py" method="POST" class="mt-5">
+        <div class="flex flex-col">
+          <label for="license" class="text-white">License Key</label>
+          <input
+            type="text"
+            name="license"
+            id="license"
+            class="input input-neutral"
+            required
+          />
+        </div>
+        <div class="flex mt-5">
+          <button
+            type="submit"
+            class="btn btn-neutral"
+            name="change-password"
+            value="true"
+          >
+            Change License
+          </button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
